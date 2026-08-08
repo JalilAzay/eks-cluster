@@ -50,7 +50,8 @@ module "eks" {
   subnet_ids               = module.vpc.private_subnets # worker nodes live in private subnets
   control_plane_subnet_ids = module.vpc.private_subnets
 
-  endpoint_public_access = true # simplifies first-time kubectl access; lock this down later
+  endpoint_public_access  = true
+  endpoint_private_access = true
 
   eks_managed_node_groups = {
     default = {
